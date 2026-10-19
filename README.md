@@ -13,7 +13,9 @@ Retorna a data e a hora atuais no fuso horário de Recife.
   "mensagem": "Data e hora atuais",
   "dataHora": "terça-feira, 28 de julho de 2026 às 13:30:00",
   "iso": "2026-07-28T16:30:00.000Z",
-  "fusoHorario": "America/Recife"
+  "fusoHorario": "America/Recife",
+  "versao": "1.0.0",
+  "pod": "api-data-hora-exemplo"
 }
 ```
 
@@ -94,3 +96,50 @@ docker run --rm -p 3000:3000 ghcr.io/<proprietario>/<repositorio>:1.0.0
 ```
 
 Em seguida, acesse `http://localhost:3000/health`.
+
+## Laboratório Kubernetes
+
+A API inclui `versao` e `pod` (hostname) na resposta de `/`, além dos campos de data e fuso existentes. Os manifestos em `k8s/` configuram duas réplicas, readiness/liveness em `/health` e Service ClusterIP na porta 80, encaminhando para 3000.
+
+### Imagem do laboratório
+
+```bash
+docker build -t api-data-hora:1.0.0 .
+docker run --rm -p 3000:3000 api-data-hora:1.0.0
+```
+
+Encerre o teste com Ctrl+C. Depois de autenticar o Docker no GHCR com uma credencial da conta `Thz081` com permissão `write:packages`:
+
+```bash
+docker tag api-data-hora:1.0.0 ghcr.io/thz081/api-data-hora:1.0.0
+docker push ghcr.io/thz081/api-data-hora:1.0.0
+```
+
+Para seguir o laboratório sem configurar credenciais no cluster, deixe o pacote público no GitHub após a publicação.
+
+### Deployment e Service
+
+```bash
+kubectl get nodes
+kubectl apply -f k8s/deployment.yaml
+kubectl rollout status deployment/api-data-hora --timeout=120s
+kubectl get pods
+kubectl apply -f k8s/service.yaml
+kubectl get services
+kubectl port-forward service/api-data-hora-service 8080:80
+```
+
+Com o port-forward aberto, acesse http://localhost:8080 e http://localhost:8080/health. O port-forward seleciona um Pod; atualizar a página não comprova balanceamento entre réplicas.
+
+### Escalabilidade horizontal
+
+```bash
+kubectl scale deployment api-data-hora --replicas=4
+kubectl rollout status deployment/api-data-hora --timeout=120s
+kubectl get pods
+kubectl scale deployment api-data-hora --replicas=2
+kubectl rollout status deployment/api-data-hora --timeout=120s
+kubectl get pods
+```
+
+O comando `scale` não altera o YAML. O manifesto permanece com duas réplicas.

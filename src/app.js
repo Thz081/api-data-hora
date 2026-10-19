@@ -1,4 +1,6 @@
 const express = require("express");
+const os = require("node:os");
+const { version } = require("../package.json");
 
 const app = express();
 
@@ -25,6 +27,8 @@ app.get("/", (request, response) => {
     dataHora: dataHoraFormatada,
     iso: agora.toISOString(),
     fusoHorario: "America/Recife",
+    versao: version,
+    pod: os.hostname(),
   });
 });
 

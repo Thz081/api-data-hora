@@ -6,6 +6,8 @@ describe("API Data e Hora", () => {
     const response = await request(app).get("/");
 
     expect(response.statusCode).toBe(200);
+    expect(response.body.versao).toBe(require("../package.json").version);
+    expect(response.body.pod).toBe(require("node:os").hostname());
   });
 
   test("GET /health deve retornar HTTP 200 e status OK", async () => {
@@ -15,4 +17,3 @@ describe("API Data e Hora", () => {
     expect(response.body.status).toBe("OK");
   });
 });
-
