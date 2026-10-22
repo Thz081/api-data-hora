@@ -1,0 +1,32 @@
+Registro real de execução | 2026-10-22T17:21:17.651933+00:00
+
+$ kubectl get pods -l app=api-data-hora -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready
+NAME                            UID                                    READY
+api-data-hora-f7d8c4ff5-qc665   8a47db5a-a5de-41ed-9bd9-eab20a93dcfd   true
+api-data-hora-f7d8c4ff5-sqkfp   62a7d94a-4472-42e3-a3e6-e9a4c0121254   true
+
+Código de saída: 0
+
+$ kubectl delete pod api-data-hora-f7d8c4ff5-qc665 --wait=true
+pod "api-data-hora-f7d8c4ff5-qc665" deleted from default namespace
+
+Código de saída: 0
+
+$ kubectl wait --for=condition=Ready pod -l app=api-data-hora --timeout=120s
+pod/api-data-hora-f7d8c4ff5-f4zj2 condition met
+pod/api-data-hora-f7d8c4ff5-sqkfp condition met
+
+Código de saída: 0
+
+$ kubectl rollout status deployment/api-data-hora --timeout=120s
+deployment "api-data-hora" successfully rolled out
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready
+NAME                            UID                                    READY
+api-data-hora-f7d8c4ff5-f4zj2   dffd800d-8574-42da-a14a-3529664c9931   true
+api-data-hora-f7d8c4ff5-sqkfp   62a7d94a-4472-42e3-a3e6-e9a4c0121254   true
+
+Código de saída: 0
+

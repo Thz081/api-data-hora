@@ -1,0 +1,26 @@
+DEMONSTRAÇÃO PRÁTICA EXPLICADA
+
+1. Estado inicial e escalabilidade
+A aplicação começa com duas réplicas. Executei kubectl scale deployment api-data-hora --replicas=4 e aguardei o rollout. O controlador criou dois Pods adicionais, chegando a quatro Pods prontos. Em seguida usei --replicas=2. Os Pods excedentes foram encerrados. Evidência: 01-escalabilidade.txt.
+
+2. Recuperação automática
+Listei nomes e UIDs dos dois Pods. Excluí somente api-data-hora-f7d8c4ff5-qc665. O ReplicaSet manteve a quantidade desejada criando api-data-hora-f7d8c4ff5-f4zj2, com outro UID. O Pod sqkfp permaneceu. Isso demonstra substituição de um Pod, não apenas reinício de um contêiner. Evidência: 02-recuperacao-automatica.txt.
+
+3. Atualização
+Alterei a mensagem e a versão da API, executei os testes, construí e publiquei ghcr.io/thz081/api-data-hora:1.1.0. Usei kubectl set image deployment/api-data-hora api=ghcr.io/thz081/api-data-hora:1.1.0 e acompanhei o rollout. A resposta HTTP mostrou versao 1.1.0 e a mensagem nova. Evidências: 03 a 06.
+
+4. Rollback
+O histórico anterior identificou a revisão 3 como modelo 1.0.0. Executei kubectl rollout undo deployment/api-data-hora --to-revision=3. O rollout criou novos Pods da imagem anterior. Uma nova requisição mostrou 1.0.0 e a mensagem original. O Deployment ficou 2/2. Evidências: 07 e 08.
+
+PARA APRESENTAR AO VIVO
+Mostre cada evidência na ordem e explique a diferença entre quantidade de réplicas, revisão do Deployment e versão da imagem. Para repetir a troca, aplique codigo/k8s/deployment-1.1.0.yaml, aguarde o rollout e abra um novo port-forward. Consulte o histórico atualizado antes de escolher a revisão para rollback; os números desta execução não são universais.
+
+Comandos de consulta:
+kubectl get deployment api-data-hora -o wide
+kubectl get pods -l app=api-data-hora -o wide
+kubectl rollout history deployment/api-data-hora
+kubectl get service api-data-hora-service
+kubectl port-forward service/api-data-hora-service 8081:80
+curl -i http://localhost:8081/
+
+Se o Pod do port-forward terminar durante a atualização, reabra o encaminhamento antes de testar. O rollback de imagem não modifica o código local nem desfaz commits Git.

@@ -1,0 +1,65 @@
+Registro real de execução | 2026-10-22T17:20:45.813800+00:00
+
+$ kubectl get deployment api-data-hora
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+api-data-hora   2/2     2            2           2d21h
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora
+NAME                            READY   STATUS    RESTARTS      AGE
+api-data-hora-f7d8c4ff5-qc665   1/1     Running   1 (84s ago)   2d21h
+api-data-hora-f7d8c4ff5-sqkfp   1/1     Running   1 (84s ago)   2d21h
+
+Código de saída: 0
+
+$ kubectl scale deployment api-data-hora --replicas=4
+deployment.apps/api-data-hora scaled
+
+Código de saída: 0
+
+$ kubectl rollout status deployment/api-data-hora --timeout=120s
+Waiting for deployment "api-data-hora" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "api-data-hora" rollout to finish: 3 of 4 updated replicas are available...
+deployment "api-data-hora" successfully rolled out
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora -o wide
+NAME                            READY   STATUS    RESTARTS      AGE     IP           NODE                    NOMINATED NODE   READINESS GATES
+api-data-hora-f7d8c4ff5-qc665   1/1     Running   1 (91s ago)   2d21h   10.244.0.2   desktop-control-plane   <none>           <none>
+api-data-hora-f7d8c4ff5-rj6fk   1/1     Running   0             6s      10.244.0.8   desktop-control-plane   <none>           <none>
+api-data-hora-f7d8c4ff5-sqkfp   1/1     Running   1 (91s ago)   2d21h   10.244.0.4   desktop-control-plane   <none>           <none>
+api-data-hora-f7d8c4ff5-v2lkb   1/1     Running   0             6s      10.244.0.7   desktop-control-plane   <none>           <none>
+
+Código de saída: 0
+
+$ kubectl scale deployment api-data-hora --replicas=2
+deployment.apps/api-data-hora scaled
+
+Código de saída: 0
+
+$ kubectl rollout status deployment/api-data-hora --timeout=120s
+deployment "api-data-hora" successfully rolled out
+
+Código de saída: 0
+
+$ kubectl wait --for=delete pod -l app=api-data-hora --field-selector=status.phase=Succeeded --timeout=5s
+
+Código de saída: 0
+
+$ kubectl get deployment api-data-hora
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+api-data-hora   2/2     2            2           2d21h
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora
+NAME                            READY   STATUS        RESTARTS      AGE
+api-data-hora-f7d8c4ff5-qc665   1/1     Running       1 (92s ago)   2d21h
+api-data-hora-f7d8c4ff5-rj6fk   1/1     Terminating   0             7s
+api-data-hora-f7d8c4ff5-sqkfp   1/1     Running       1 (92s ago)   2d21h
+api-data-hora-f7d8c4ff5-v2lkb   1/1     Terminating   0             7s
+
+Código de saída: 0
+

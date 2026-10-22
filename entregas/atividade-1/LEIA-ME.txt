@@ -1,0 +1,25 @@
+ATIVIDADE INTEGRADORA 1 — Implantação no Kubernetes
+Autor: Tacyo Henrique
+
+A API Node.js/Express já funciona em um único contêiner, sem frontend separado ou banco obrigatório. A imagem 1.0.0 foi construída e publicada na sessão de 19/10; em 22/10 foi baixada do GHCR, executada localmente e validada novamente. O Dockerfile usado está em codigo/. As novas evidências desta entrega são de 22/10/2026.
+
+ENTREGÁVEIS E EVIDÊNCIAS
+1. LINK_REPOSITORIO.txt: endereço do GitHub com Dockerfile e YAML.
+2. evidencias/01-implantacao.txt: apply, Deployment 2/2, dois Pods 1/1 Running e Service ClusterIP na porta 80.
+3. evidencias/02-respostas-http.txt: HTTP 200 da aplicação e /health pelo Service no Kubernetes, usando port-forward 18081:80. O hostname corresponde a um Pod.
+4. evidencias/03-docker-local-ghcr.txt: pull com digest e início do teste local; a primeira chamada ocorreu durante a inicialização e recebeu resposta vazia.
+5. evidencias/04-docker-local-confirmado.txt: contêiner healthy, HTTP 200 das duas rotas, encerramento do contêiner de teste e digest da imagem publicada.
+6. codigo/: cópia dos arquivos da versão 1.0.0 (commit 342690c).
+
+Os arquivos de evidência são transcrições reais de comandos e respostas, com data e códigos de saída. Não são capturas de tela nem resultados simulados. Os IPs e nomes são próprios desta execução e podem mudar.
+
+REPRODUÇÃO
+kubectl apply -f codigo/k8s/deployment.yaml
+kubectl apply -f codigo/k8s/service.yaml
+kubectl rollout status deployment/api-data-hora --timeout=120s
+kubectl get pods -l app=api-data-hora
+kubectl get service api-data-hora-service
+kubectl port-forward service/api-data-hora-service 8081:80
+Em outro terminal: curl -i http://localhost:8081/
+
+O Service oferece 80/TCP dentro do cluster e encaminha para 3000 nos Pods. O acesso local final ficou em localhost:8081. O port-forward precisa permanecer aberto.

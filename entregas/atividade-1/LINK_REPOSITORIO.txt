@@ -1,0 +1,5 @@
+Autor: Tacyo Henrique
+Repositório: https://github.com/Thz081/api-data-hora
+Imagem inicial: ghcr.io/thz081/api-data-hora:1.0.0
+Imagem atualizada: ghcr.io/thz081/api-data-hora:1.1.0
+Evidências coletadas em 22/10/2026. Os registros usam horário UTC; subtraia 3 horas para Fortaleza.

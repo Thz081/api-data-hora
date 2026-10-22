@@ -1,0 +1,15 @@
+Registro real de execução | 2026-10-22T17:23:10.423027+00:00
+
+$ npm test -- --runInBand
+
+> backend-data-hora@1.1.0 test
+> jest --runInBand
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        0.405 s, estimated 1 s
+Ran all test suites.
+
+Código de saída: 0
+

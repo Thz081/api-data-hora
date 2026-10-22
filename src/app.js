@@ -23,7 +23,7 @@ app.get("/", (request, response) => {
   });
 
   response.status(200).json({
-    mensagem: "Data e hora atuais",
+    mensagem: "API de Data e Hora — versão atualizada",
     dataHora: dataHoraFormatada,
     iso: agora.toISOString(),
     fusoHorario: "America/Recife",

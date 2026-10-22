@@ -1,0 +1,44 @@
+Registro real de execução | 2026-10-22T17:22:15.853248+00:00
+
+$ docker ps --filter name=api-evidencia-atv1
+CONTAINER ID   IMAGE                                COMMAND                  CREATED          STATUS                    PORTS                       NAMES
+a3d6219a5ef3   ghcr.io/thz081/api-data-hora:1.0.0   "docker-entrypoint.s…"   35 seconds ago   Up 35 seconds (healthy)   127.0.0.1:18082->3000/tcp   api-evidencia-atv1
+
+Código de saída: 0
+
+$ curl -fsS -i http://localhost:18082/
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 197
+ETag: W/"c5-w2IzMZbKcGBiIspJ5okC8ylWLOM"
+Date: Thu, 22 Oct 2026 17:22:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"mensagem":"Data e hora atuais","dataHora":"quinta-feira, 22 de outubro de 2026 às 14:22:15","iso":"2026-10-22T17:22:15.911Z","fusoHorario":"America/Recife","versao":"1.0.0","pod":"a3d6219a5ef3"}
+Código de saída: 0
+
+$ curl -fsS -i http://localhost:18082/health
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-v/Y1JusChTxrQUzPtNAKycooOTA"
+Date: Thu, 22 Oct 2026 17:22:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK"}
+Código de saída: 0
+
+$ docker stop api-evidencia-atv1
+api-evidencia-atv1
+
+Código de saída: 0
+
+$ docker image inspect ghcr.io/thz081/api-data-hora:1.0.0 --format "{{json .RepoDigests}}"
+["api-data-hora@sha256:87ce60cf92868c59951ec16f6902b4185100fb0073d81bc62c0d7909e3d97411","ghcr.io/thz081/api-data-hora@sha256:87ce60cf92868c59951ec16f6902b4185100fb0073d81bc62c0d7909e3d97411"]
+
+Código de saída: 0
+

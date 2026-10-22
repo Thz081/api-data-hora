@@ -1,0 +1,47 @@
+Registro real de execução | 2026-10-22T17:20:03.681130+00:00
+
+$ kubectl config current-context
+docker-desktop
+
+Código de saída: 0
+
+$ kubectl get nodes
+NAME                    STATUS   ROLES           AGE     VERSION
+desktop-control-plane   Ready    control-plane   2d22h   v1.36.1
+
+Código de saída: 0
+
+$ kubectl apply -f k8s/deployment.yaml
+deployment.apps/api-data-hora unchanged
+
+Código de saída: 0
+
+$ kubectl apply -f k8s/service.yaml
+service/api-data-hora-service unchanged
+
+Código de saída: 0
+
+$ kubectl rollout status deployment/api-data-hora --timeout=120s
+deployment "api-data-hora" successfully rolled out
+
+Código de saída: 0
+
+$ kubectl get deployment api-data-hora
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+api-data-hora   2/2     2            2           2d21h
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora -o wide
+NAME                            READY   STATUS    RESTARTS      AGE     IP           NODE                    NOMINATED NODE   READINESS GATES
+api-data-hora-f7d8c4ff5-qc665   1/1     Running   1 (43s ago)   2d21h   10.244.0.2   desktop-control-plane   <none>           <none>
+api-data-hora-f7d8c4ff5-sqkfp   1/1     Running   1 (43s ago)   2d21h   10.244.0.4   desktop-control-plane   <none>           <none>
+
+Código de saída: 0
+
+$ kubectl get service api-data-hora-service -o wide
+NAME                    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+api-data-hora-service   ClusterIP   10.96.176.67   <none>        80/TCP    2d21h   app=api-data-hora
+
+Código de saída: 0
+

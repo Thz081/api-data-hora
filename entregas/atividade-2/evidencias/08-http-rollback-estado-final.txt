@@ -1,0 +1,51 @@
+Registro real de execução | 2026-10-22T17:23:09.740522+00:00
+
+$ curl -fsS -i http://localhost:8081/
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 214
+ETag: W/"d6-QFWdn4vzRU/1733OAr4bZpeQfq0"
+Date: Thu, 22 Oct 2026 17:23:09 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"mensagem":"Data e hora atuais","dataHora":"quinta-feira, 22 de outubro de 2026 às 14:23:09","iso":"2026-10-22T17:23:09.769Z","fusoHorario":"America/Recife","versao":"1.0.0","pod":"api-data-hora-f7d8c4ff5-q5kxr"}
+Código de saída: 0
+
+$ curl -fsS -i http://localhost:8081/health
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-v/Y1JusChTxrQUzPtNAKycooOTA"
+Date: Thu, 22 Oct 2026 17:23:09 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK"}
+Código de saída: 0
+
+$ kubectl apply -f k8s/deployment.yaml
+deployment.apps/api-data-hora unchanged
+
+Código de saída: 0
+
+$ kubectl rollout status deployment/api-data-hora --timeout=120s
+deployment "api-data-hora" successfully rolled out
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora -o wide
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+api-data-hora-f7d8c4ff5-57s4l   1/1     Running   0          31s   10.244.0.13   desktop-control-plane   <none>           <none>
+api-data-hora-f7d8c4ff5-q5kxr   1/1     Running   0          37s   10.244.0.12   desktop-control-plane   <none>           <none>
+
+Código de saída: 0
+
+$ kubectl get deployment api-data-hora -o wide
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                               SELECTOR
+api-data-hora   2/2     2            2           2d21h   api          ghcr.io/thz081/api-data-hora:1.0.0   app=api-data-hora
+
+Código de saída: 0
+

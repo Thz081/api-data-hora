@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-data-hora
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api-data-hora
+  template:
+    metadata:
+      labels:
+        app: api-data-hora
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/thz081/api-data-hora:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10

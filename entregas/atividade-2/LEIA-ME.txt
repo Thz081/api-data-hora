@@ -1,0 +1,25 @@
+ATIVIDADE INTEGRADORA 2 — Escalabilidade, recuperação e atualização
+Autor: Tacyo Henrique
+
+Procedimentos executados em 22/10/2026 no contexto docker-desktop, continuando a atividade 1.
+
+ENTREGÁVEIS E EVIDÊNCIAS
+01-escalabilidade.txt: estado inicial 2/2, escala para quatro Pods prontos e redução para duas réplicas. Pods adicionais aparecem brevemente como Terminating enquanto são removidos.
+02-recuperacao-automatica.txt: nomes e UIDs antes da exclusão, exclusão de um único Pod e novo Pod com UID diferente; duas réplicas prontas ao final.
+03-testes-versao-nova.txt: dois testes automatizados aprovados na versão 1.1.0.
+04-build-publicacao.txt: construção e push reais da imagem 1.1.0 no GHCR, incluindo digest.
+05-atualizacao.txt: atualização do contêiner api para 1.1.0, rollout concluído, Pods e histórico.
+06-http-versao-nova.txt: HTTP 200, versao 1.1.0 e mensagem alterada.
+07-rollback.txt: rollback para a revisão 3, que usava 1.0.0, seguido da conclusão do rollout. O Kubernetes gera a revisão 5 ao restaurar esse modelo; revisão não é versão da aplicação.
+08-http-rollback-estado-final.txt: HTTP 200 com versao 1.0.0, mensagem original e estado final de duas réplicas. O manifesto base foi reaplicado e permaneceu consistente.
+
+ALTERAÇÃO REAL
+package.json e package-lock.json passaram para 1.1.0. A mensagem de / mudou de "Data e hora atuais" para "API de Data e Hora — versão atualizada". A imagem 1.0.0 foi preservada para o rollback.
+
+CÓDIGO
+codigo/ contém a versão nova e os dois manifestos: deployment.yaml representa 1.0.0, estado desejado após rollback; deployment-1.1.0.yaml permite repetir a atualização. Não aplique ambos de uma vez: representam o mesmo recurso em versões diferentes.
+
+As evidências são transcrições reais com data e códigos de saída. O aviso de rollback sobre a anotação last-applied foi mantido no registro; não impediu a operação. Depois foi aplicado novamente o manifesto base.
+
+DEMONSTRAÇÃO
+Leia DEMONSTRACAO_PRATICA.txt, que explica o procedimento executado e fornece uma sequência para apresentação ao professor. Este pacote contém demonstração documentada; não contém gravação de vídeo ou apresentação oral.

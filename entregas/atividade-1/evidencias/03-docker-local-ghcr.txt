@@ -1,0 +1,20 @@
+Registro real de execução | 2026-10-22T17:21:36.990467+00:00
+
+$ docker pull ghcr.io/thz081/api-data-hora:1.0.0
+1.0.0: Pulling from thz081/api-data-hora
+Digest: sha256:87ce60cf92868c59951ec16f6902b4185100fb0073d81bc62c0d7909e3d97411
+Status: Image is up to date for ghcr.io/thz081/api-data-hora:1.0.0
+ghcr.io/thz081/api-data-hora:1.0.0
+
+Código de saída: 0
+
+$ docker run -d --rm --name api-evidencia-atv1 -p 127.0.0.1:18082:3000 ghcr.io/thz081/api-data-hora:1.0.0
+a3d6219a5ef312a723e5e947805c5de24be0435a12b3534dc73119da25fd9e71
+
+Código de saída: 0
+
+$ curl --retry 10 --retry-connrefused --retry-delay 1 -fsS -i http://localhost:18082/
+curl: (52) Empty reply from server
+
+Código de saída: 52
+

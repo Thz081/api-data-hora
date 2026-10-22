@@ -1,0 +1,28 @@
+Registro real de execução | 2026-10-22T17:20:45.616086+00:00
+
+$ curl -fsS -i http://localhost:18081/
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 214
+ETag: W/"d6-NL2BMKcIHK9kb9ifRbqF8jHItEk"
+Date: Thu, 22 Oct 2026 17:20:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"mensagem":"Data e hora atuais","dataHora":"quinta-feira, 22 de outubro de 2026 às 14:20:45","iso":"2026-10-22T17:20:45.645Z","fusoHorario":"America/Recife","versao":"1.0.0","pod":"api-data-hora-f7d8c4ff5-sqkfp"}
+Código de saída: 0
+
+$ curl -fsS -i http://localhost:18081/health
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+ETag: W/"f-v/Y1JusChTxrQUzPtNAKycooOTA"
+Date: Thu, 22 Oct 2026 17:20:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"OK"}
+Código de saída: 0
+

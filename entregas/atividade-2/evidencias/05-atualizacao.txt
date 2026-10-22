@@ -1,0 +1,51 @@
+Registro real de execução | 2026-10-22T17:21:24.402988+00:00
+
+$ kubectl rollout history deployment/api-data-hora
+deployment.apps/api-data-hora 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+
+
+Código de saída: 0
+
+$ kubectl set image deployment/api-data-hora api=ghcr.io/thz081/api-data-hora:1.1.0
+deployment.apps/api-data-hora image updated
+
+Código de saída: 0
+
+$ kubectl rollout status deployment/api-data-hora --timeout=120s
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+deployment "api-data-hora" successfully rolled out
+
+Código de saída: 0
+
+$ kubectl get deployment api-data-hora -o wide
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                               SELECTOR
+api-data-hora   2/2     2            2           2d21h   api          ghcr.io/thz081/api-data-hora:1.1.0   app=api-data-hora
+
+Código de saída: 0
+
+$ kubectl get pods -l app=api-data-hora -o wide
+NAME                             READY   STATUS        RESTARTS        AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+api-data-hora-7dc58b6c86-988pv   1/1     Running       0               14s     10.244.0.10   desktop-control-plane   <none>           <none>
+api-data-hora-7dc58b6c86-wzrn5   1/1     Running       0               6s      10.244.0.11   desktop-control-plane   <none>           <none>
+api-data-hora-f7d8c4ff5-sqkfp    1/1     Terminating   1 (2m17s ago)   2d21h   10.244.0.4    desktop-control-plane   <none>           <none>
+
+Código de saída: 0
+
+$ kubectl rollout history deployment/api-data-hora
+deployment.apps/api-data-hora 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+4         <none>
+
+
+Código de saída: 0
+

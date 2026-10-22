@@ -1,6 +1,6 @@
 {
   "name": "backend-data-hora",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Backend Node.js que retorna a data e a hora atuais na rota padrão.",
   "main": "src/server.js",
   "scripts": {
