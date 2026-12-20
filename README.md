@@ -143,3 +143,7 @@ kubectl get pods
 ```
 
 O comando `scale` não altera o YAML. O manifesto permanece com duas réplicas.
+
+## Conferir o horário do Recife
+
+Na raiz, rode `npm ci` e `npm test -- --runInBand`. Repita com `TZ=UTC npm test -- --runInBand` no Linux. A API mantém o instante ISO em UTC e apresenta a data em `America/Recife`. À 1h30 UTC de 2 de janeiro de 2026, a hora local ainda é 22h30 do dia 1º.
