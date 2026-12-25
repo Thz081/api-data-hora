@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/thz081/api-data-hora:1.0.0
+          image: ghcr.io/tacyohenrique/api-data-hora:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
