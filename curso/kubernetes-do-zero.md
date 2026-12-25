@@ -6,7 +6,7 @@ Este material acompanha os sete objetivos da aula de 19/10/2026. Faça uma aula 
 
 Reserve de 25 a 40 minutos por aula. Primeiro tente responder às perguntas sem consultar. Depois confira a explicação. Você pode consultar a sintaxe dos comandos: o objetivo é entender o efeito de cada ação.
 
-Use o projeto `~/Documents/api-data-hora`. Seu cluster é `docker-desktop`, a imagem inicial é `ghcr.io/thz081/api-data-hora:1.0.0` e o contêiner escuta na porta 3000. O acesso local que verificamos usa 8081.
+Use o projeto `~/Documents/api-data-hora`. Seu cluster é `docker-desktop`, a imagem inicial é `ghcr.io/tacyohenrique/api-data-hora:1.0.0` e o contêiner escuta na porta 3000. O acesso local que verificamos usa 8081.
 
 ## Aula 1 — Do código à orquestração
 
@@ -230,8 +230,8 @@ Na pasta do projeto:
 ```bash
 npm version 1.1.0 --no-git-tag-version
 npm test -- --runInBand
-docker build -t ghcr.io/thz081/api-data-hora:1.1.0 .
-docker push ghcr.io/thz081/api-data-hora:1.1.0
+docker build -t ghcr.io/tacyohenrique/api-data-hora:1.1.0 .
+docker push ghcr.io/tacyohenrique/api-data-hora:1.1.0
 ```
 
 `npm version` atualiza os arquivos de versão; `--no-git-tag-version` evita criar commit e tag automaticamente. Use outra versão inédita se 1.1.0 já tiver sido publicada. Se o push exigir autenticação, use o login GHCR já configurado; não coloque tokens no código.
@@ -243,7 +243,7 @@ kubectl rollout history deployment/api-data-hora
 kubectl get deployment api-data-hora -o jsonpath='{.spec.template.spec.containers[0].image}'
 ```
 
-Edite `k8s/deployment.yaml`, trocando somente a imagem para `ghcr.io/thz081/api-data-hora:1.1.0`. Depois:
+Edite `k8s/deployment.yaml`, trocando somente a imagem para `ghcr.io/tacyohenrique/api-data-hora:1.1.0`. Depois:
 
 ```bash
 kubectl apply -f k8s/deployment.yaml
