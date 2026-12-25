@@ -108,14 +108,16 @@ docker build -t api-data-hora:1.0.0 .
 docker run --rm -p 3000:3000 api-data-hora:1.0.0
 ```
 
-Encerre o teste com Ctrl+C. Depois de autenticar o Docker no GHCR com uma credencial da conta `Thz081` com permissão `write:packages`:
+Encerre o teste com Ctrl+C. Depois de autenticar o Docker no GHCR com uma credencial da conta `tacyohenrique` com permissão `write:packages`:
 
 ```bash
-docker tag api-data-hora:1.0.0 ghcr.io/thz081/api-data-hora:1.0.0
-docker push ghcr.io/thz081/api-data-hora:1.0.0
+docker tag api-data-hora:1.0.0 ghcr.io/tacyohenrique/api-data-hora:1.0.0
+docker push ghcr.io/tacyohenrique/api-data-hora:1.0.0
 ```
 
 Para seguir o laboratório sem configurar credenciais no cluster, deixe o pacote público no GitHub após a publicação.
+
+As evidências em `entregas/` foram gravadas quando a conta se chamava `Thz081`. Por isso mostram `ghcr.io/thz081`; as mesmas imagens estão em `ghcr.io/tacyohenrique`.
 
 ### Deployment e Service
 
